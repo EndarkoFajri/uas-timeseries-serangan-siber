@@ -1,6 +1,6 @@
 # Peramalan Frekuensi Insiden Serangan Siber Harian Menggunakan Metode Holt-Winters Exponential Smoothing (m = 7)
 
-Repositori ini berisi seluruh berkas reproduksibilitas penelitian—meliputi kode program, dataset, dan instrumen penelitian—untuk **UAS Analisis Statistik Terapan Bidang Informatika** (Topik: Analisis Deret Waktu / *Time Series*).
+Repositori ini berisi seluruh berkas reproduksibilitas penelitian meliputi kode program, dataset, dan instrumen penelitian untuk **UAS Analisis Statistik Terapan Bidang Informatika** (Topik: Analisis Deret Waktu / *Time Series*).
 
 ## 1. Isi Repositori
 * **`01_preprocessing.py` s.d. `04_evaluasi_peramalan.py` & `main.py`** — Kode program modular untuk pra-pemrosesan data, uji stasioneritas (ADF & KPSS), seleksi 6 kandidat model *Holt-Winters Exponential Smoothing* ($m = 7$), uji diagnostik residual *Ljung-Box*, dan peramalan 14 hari ke depan.
