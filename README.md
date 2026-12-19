@@ -3,7 +3,7 @@
 Repositori ini berisi seluruh berkas reproduksibilitas penelitian meliputi kode program, dataset, dan instrumen penelitian untuk **UAS Analisis Statistik Terapan Bidang Informatika** (Topik: Analisis Deret Waktu / *Time Series*).
 
 ## 1. Isi Repositori
-* **`01_preprocessing.py` s.d. `04_evaluasi_peramalan.py` & `main.py`** — Kode program modular untuk pra-pemrosesan data, uji stasioneritas (ADF & KPSS), seleksi 6 kandidat model *Holt-Winters Exponential Smoothing* ($m = 7$), uji diagnostik residual *Ljung-Box*, dan peramalan 14 hari ke depan.
+* **`01_preprocessing.py` s.d. `04_evaluasi_peramalan.py` & `main.py`** — Kode program modular untuk pra-pemrosesan data, uji stasioneritas (ADF & KPSS), **seleksi 6 kandidat model Holt-Winters Exponential Smoothing ($m = 7$) dengan pemilihan otomatis berdasarkan AIC terendah**, uji diagnostik residual *Ljung-Box*, dan peramalan 14 hari ke depan.
 * **`dataset_serangan_siber.xlsx` & `dataset_serangan_siber.csv`** — Dataset bersih frekuensi insiden serangan siber harian sebanyak 100 titik waktu (1 Januari 2023 – 10 April 2023).
 * **`cybersecurity_attacks.csv`** — Dataset mentah sumber sebelum diagregasi harian.
 * **`instrumen_penelitian_uas.pdf`** — Dokumentasi instrumen penelitian (deskripsi sumber data, periode pengamatan, interval waktu, dan definisi variabel).
@@ -31,7 +31,7 @@ Pastikan **Python** sudah terpasang di komputer Anda, lalu ikuti langkah-langkah
    python main.py
    ```
 
-Setelah selesai dijalankan, seluruh tabel hasil evaluasi statistik akan tampil di terminal dan grafik hasil visualisasi otomatis tersimpan di dalam folder `output_grafik/`.
+Setelah selesai dijalankan, seluruh tabel hasil evaluasi statistik akan tampil di terminal dan grafik hasil visualisasi otomatis tersimpan di dalam folder `output_grafik/`. Program tidak membuka jendela interaktif (`show_plots=False` secara default), sehingga `python main.py` bisa dijalankan ulang tanpa perlu menutup grafik.
 
 ## 3. Ringkasan Instrumen Penelitian
 * **Sumber Data Sekunder:** *Cyber Security Attacks Dataset* (Kaggle — `teamincribo/cyber-security-attacks`), diagregasi menjadi data deret waktu univariat harian.
