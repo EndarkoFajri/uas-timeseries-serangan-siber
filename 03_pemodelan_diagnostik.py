@@ -72,8 +72,9 @@ def fit_and_diagnose_models(y, train, test, show_plots=True):
     print(comp_df.to_string(index=False))
     print()
 
-    # Model Terbaik berdasarkan AIC/BIC terendah & parsimoni: HW1
-    best_model, pred_test = models_dict["HW1: Tanpa Tren, Musiman Aditif"]
+    # Model terbaik berdasarkan AIC terendah (parsiminis)
+    best_key = min(comparison_rows, key=lambda r: r['AIC'])
+    best_model, pred_test = models_dict[best_key['Kandidat Model']]
     print("=== Ringkasan Estimasi Parameter Model Terpilih (HW1) ===")
     print(best_model.summary())
     print()

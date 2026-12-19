@@ -18,6 +18,18 @@ plt.rcParams['axes.edgecolor'] = '#333333'
 plt.rcParams['axes.linewidth'] = 0.8
 
 
+def categorize_mape(mape):
+    """Kategori akurasi peramalan dari nilai MAPE (%)."""
+    if mape < 10:
+        return 'Kategori akurasi peramalan sangat baik (< 10%)'
+    elif mape < 20:
+        return 'Kategori akurasi peramalan baik (10% - 20%)'
+    elif mape < 50:
+        return 'Kategori akurasi peramalan cukup baik (20% - 50%)'
+    else:
+        return 'Kategori akurasi peramalan kurang baik (> 50%)'
+
+
 def evaluate_and_forecast(train, test, pred_test, full_model, horizon=14, show_plots=True):
     """Mengevaluasi akurasi out-of-sample dan membuat peramalan 14 hari ke depan."""
     os.makedirs('output_grafik', exist_ok=True)
@@ -36,7 +48,7 @@ def evaluate_and_forecast(train, test, pred_test, full_model, horizon=14, show_p
         'Interpretasi': [
             f'Rata-rata selisih absolut prediksi ±{mae:.2f} insiden/hari',
             f'Akar rata-rata kuadrat galat sebesar {rmse:.2f} insiden/hari',
-            'Kategori akurasi peramalan baik (10% - 20%)'
+            categorize_mape(mape)
         ]
     })
     print(metrics_df.to_string(index=False))
